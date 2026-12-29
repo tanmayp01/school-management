@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{PAGE_TITLE}} — Campus Desk</title>
+    <link rel="icon" type="image/jpeg" href="/static/school-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("campus-theme");
+                if (saved === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/?record_type=student" class="brand">
+                <span class="logo-frame logo-header" aria-hidden="true">
+                    <img src="/static/school-logo.jpg" alt="" class="logo-img">
+                </span>
+                <span class="brand-name">Campus Desk</span>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-dept">Records Office</span>
+            </a>
+
+            <div class="header-actions">
+                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch light / dark theme">
+                    <span class="theme-label-dark">Dark</span>
+                    <span class="theme-label-light">Light</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-intro">
+            <h1>Record Entry</h1>
+            <p>Select a category below and complete all required fields to save a new record.</p>
+        </div>
+
+        <nav class="tabs" aria-label="Record categories">
+            {{TABS_HTML}}
+        </nav>
+
+        {{ALERT_HTML}}
+
+        <section class="panel" aria-labelledby="formHeading">
+            <div class="panel-header">
+                <span class="logo-frame logo-form">
+                    <img src="/static/school-logo.jpg" alt="School crest" class="logo-img">
+                </span>
+                <div class="panel-header-text">
+                    <h2 id="formHeading">{{HEADING}}</h2>
+                    <p>{{SUBTITLE}}</p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                {{FORM_HTML}}
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>Campus Desk</span>
+            <span>Made by Tanmay Pandey</span>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
