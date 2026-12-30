@@ -37,7 +37,7 @@
         });
     });
 
-    var form = document.querySelector(".panel form");
+    var form = document.querySelector(".panel form.form-grid");
     if (form) {
         form.addEventListener("submit", function () {
             var btn = form.querySelector('button[type="submit"]');
@@ -47,4 +47,13 @@
             }
         });
     }
+
+    document.querySelectorAll("form[data-confirm]").forEach(function (confirmForm) {
+        confirmForm.addEventListener("submit", function (event) {
+            var msg = confirmForm.getAttribute("data-confirm") || "Are you sure?";
+            if (!window.confirm(msg)) {
+                event.preventDefault();
+            }
+        });
+    });
 })();

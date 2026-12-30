@@ -7,7 +7,7 @@
     <link rel="icon" type="image/jpeg" href="/static/school-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <script>
         (function () {
@@ -32,42 +32,25 @@
                 <span class="brand-dept">Records Office</span>
             </a>
 
-            <div class="header-actions">
+            <nav class="header-nav" aria-label="Primary navigation">
+                {{TOP_NAV_HTML}}
                 <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch light / dark theme">
                     <span class="theme-label-dark">Dark</span>
                     <span class="theme-label-light">Light</span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <main class="page">
+    <main class="page{{PAGE_CLASS}}">
         <div class="page-intro">
-            <h1>Record Entry</h1>
-            <p>Select a category below and complete all required fields to save a new record.</p>
+            <h1>{{PAGE_HEADING}}</h1>
+            <p>{{PAGE_SUBTITLE}}</p>
         </div>
 
-        <nav class="tabs" aria-label="Record categories">
-            {{TABS_HTML}}
-        </nav>
-
+        {{TABS_HTML}}
         {{ALERT_HTML}}
-
-        <section class="panel" aria-labelledby="formHeading">
-            <div class="panel-header">
-                <span class="logo-frame logo-form">
-                    <img src="/static/school-logo.jpg" alt="School crest" class="logo-img">
-                </span>
-                <div class="panel-header-text">
-                    <h2 id="formHeading">{{HEADING}}</h2>
-                    <p>{{SUBTITLE}}</p>
-                </div>
-            </div>
-
-            <div class="panel-body">
-                {{FORM_HTML}}
-            </div>
-        </section>
+        {{MAIN_HTML}}
     </main>
 
     <footer class="site-footer">
